@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Eksperimen Model</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1 class="page-title">Hasil Eksperimen Model</h1>
+    <h2 class="sub-title">Perbandingan Model Klasifikasi</h2>
+
+    <table class="model-table">
+      <thead>
+        <tr>
+          <th rowspan="2">Model</th>
+          <th colspan="3">Metrik Evaluasi (%)</th>
+        </tr>
+        <tr>
+          <th>Akurasi (%)</th>
+          <th>Presisi (%)</th>
+          <th>Recall (%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Logistic Regression</td>
+          <td>82</td>
+          <td>80</td>
+          <td>78</td>
+        </tr>
+        <tr>
+          <td>Decision Tree</td>
+          <td>85</td>
+          <td>83</td>
+          <td>84</td>
+        </tr>
+        <tr id="best-model-row">
+          <td>Random Forest</td>
+          <td>91</td>
+          <td>90</td>
+          <td>89</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ul class="summary-list">
+      <li>Model <span class="highlight-best">terbaik</span> adalah Random Forest dengan akurasi tertinggi sebesar 91%.</li>
+      <li>Model dengan recall terendah adalah Logistic Regression dengan nilai recall 78%.</li>
+    </ul>
+
+    <p id="avg-accuracy-text">Rata-rata akurasi: menghitung...</p>
+    <p id="best-model-text">Model terbaik: memuat...</p>
+
+    <p class="doc-link">
+      Dokumentasi resmi:
+      <a href="https://scikit-learn.org" target="_blank" rel="noopener noreferrer">scikit-learn.org</a>
+    </p>
+
+    <form class="search-form" action="#" method="post">
+      <h3>Cari Model</h3>
+
+      <div class="form-field">
+        <label for="model-name">Nama Model</label>
+        <input
+          type="text"
+          id="model-name"
+          name="model_name"
+          placeholder="Contoh: Random Forest"
+        >
+      </div>
+
+      <fieldset class="form-field">
+        <legend>Pilihan Metrik</legend>
+        <div class="radio-group">
+          <label for="metric-akurasi">
+            <input type="radio" id="metric-akurasi" name="metrik" value="Akurasi" checked>
+            Akurasi
+          </label>
+          <label for="metric-presisi">
+            <input type="radio" id="metric-presisi" name="metrik" value="Presisi">
+            Presisi
+          </label>
+          <label for="metric-recall">
+            <input type="radio" id="metric-recall" name="metrik" value="Recall">
+            Recall
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="form-field">
+        <label for="data-type">Jenis Data</label>
+        <select id="data-type" name="jenis_data">
+          <option value="Training">Training</option>
+          <option value="Validasi">Validasi</option>
+          <option value="Testing" selected>Testing</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button type="reset" class="btn-reset">Reset</button>
+        <button type="submit" class="btn-submit">Kirim</button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    var akurasiModel = [82, 85, 91];
+
+    function hitungRataRata(arr) {
+      var total = 0;
+      for (var i = 0; i < arr.length; i++) {
+        total = total + arr[i];
+      }
+      return total / arr.length;
+    }
+
+    var rataRataAkurasi = hitungRataRata(akurasiModel);
+
+    var modelTerbaik = {
+      nama: "Random Forest",
+      akurasi: 91
+    };
+
+    var avgEl = document.getElementById("avg-accuracy-text");
+    if (avgEl) {
+      avgEl.textContent = "Rata-rata akurasi: " + rataRataAkurasi.toFixed(2) + "%";
+    }
+
+    var bestEl = document.getElementById("best-model-text");
+    if (bestEl) {
+      bestEl.textContent = "Model terbaik: " + modelTerbaik.nama + " (" + modelTerbaik.akurasi + "%)";
+    }
+
+    console.log("Rata-rata akurasi:", rataRataAkurasi);
+    console.log("Model terbaik:", modelTerbaik.nama, "-", modelTerbaik.akurasi + "%");
+  </script>
+</body>
+</html>

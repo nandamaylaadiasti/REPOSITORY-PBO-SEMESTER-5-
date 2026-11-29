@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul 11 — Galeri, Media &amp; Portal Praktikan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #faf7f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f6f0ec;
+      --bg-tint: #fdf8f6;
+      --text-primary: #23191c;
+      --text-secondary: #68565b;
+      --text-muted: #98868b;
+      --accent: #8c3b52;
+      --accent-hover: #702c40;
+      --accent-soft: #f3e4e8;
+      --gold-accent: #b88c66;
+      --border-light: #eaded9;
+      --shadow-soft: 0 18px 45px -15px rgba(35, 25, 28, 0.08);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 48px 20px 72px;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(184, 140, 102, 0.08), transparent 38%),
+        radial-gradient(circle at 88% 22%, rgba(140, 59, 82, 0.06), transparent 42%);
+      color: var(--text-primary);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    /* Top Brand Header */
+    .top-bar {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .top-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+      margin-bottom: 8px;
+    }
+
+    .top-divider {
+      width: 48px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+      margin: 10px auto 0;
+    }
+
+    /* Card Editorial */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 34px 38px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 22px 52px -14px rgba(35, 25, 28, 0.11);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.2px;
+    }
+
+    .section-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+      white-space: nowrap;
+    }
+
+    /* 1. Heading Showcase (Disamakan semua seperti Heading 6) */
+    .heading-box {
+      background: linear-gradient(145deg, #ffffff 0%, #fcf8f6 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .heading-box h1,
+    .heading-box h2,
+    .heading-box h3,
+    .heading-box h4,
+    .heading-box h5,
+    .heading-box h6 {
+      margin: 0 0 10px;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.6;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+    }
+
+    .heading-box h6 {
+      margin-bottom: 0;
+    }
+
+    /* Tabel Biodata Praktikan */
+    .profile-table-wrap {
+      overflow-x: auto;
+      margin-top: 22px;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      background: var(--bg-tint);
+    }
+
+    .profile-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .profile-table th,
+    .profile-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+      text-align: left;
+    }
+
+    .profile-table th:last-child,
+    .profile-table td:last-child {
+      border-right: none;
+    }
+
+    .profile-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .profile-table th {
+      background-color: var(--bg-subtle);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .profile-table td {
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* 2. Image Gallery Frame */
+    .image-frame {
+      padding: 10px;
+      background: var(--bg-tint);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+    }
+
+    .media-img {
+      display: block;
+      width: 100%;
+      max-height: 450px;
+      object-fit: cover;
+      border-radius: 11px;
+    }
+
+    .caption {
+      margin: 14px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* 3. Video Wrapper */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #181214;
+      border: 1px solid var(--border-light);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* 4. Audio Lounge */
+    .audio-box {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-top: 12px;
+    }
+
+    audio {
+      width: 100%;
+      display: block;
+      accent-color: var(--accent);
+    }
+
+    a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(140, 59, 82, 0.3);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
+    }
+
+    code {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background-color: var(--bg-subtle);
+      color: var(--accent);
+      font-size: 0.86em;
+    }
+
+    /* 5. Formulir Pendaftaran Praktikan */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 20px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-grid .form-group {
+      margin-bottom: 0;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      letter-spacing: 0.2px;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="password"],
+    .form-group input[type="email"],
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--text-primary);
+      background-color: var(--bg-tint);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(140, 59, 82, 0.1);
+      background-color: #ffffff;
+    }
+
+    .form-group input[readonly] {
+      background-color: #f4ece8;
+      color: var(--text-secondary);
+      cursor: not-allowed;
+    }
+
+    .form-group input:disabled {
+      background-color: #f1ecea;
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    fieldset {
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 14px 18px 16px;
+      margin: 0 0 18px;
+      background-color: var(--bg-tint);
+    }
+
+    legend {
+      padding: 0 10px;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 0.86rem;
+      letter-spacing: 0.4px;
+    }
+
+    .choice-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .choice-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .choice-item input {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    button {
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-cancel {
+      background-color: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-light);
+    }
+
+    .btn-cancel:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #98425a 0%, #7a2e44 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 8px 20px -6px rgba(140, 59, 82, 0.45);
+    }
+
+    .btn-submit:hover {
+      background: linear-gradient(135deg, #86364d 0%, #682538 100%);
+      box-shadow: 0 10px 24px -6px rgba(140, 59, 82, 0.55);
+    }
+
+    /* 6. List of Property (Editorial Nested List di paling bawah) */
+    .property-wrapper {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 22px 26px;
+    }
+
+    .property-list {
+      margin: 0;
+      padding-left: 22px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .property-list > li {
+      margin-bottom: 18px;
+    }
+
+    .property-list > li:last-child {
+      margin-bottom: 0;
+    }
+
+    .sub-list-indoor,
+    .sub-list-outdoor {
+      margin-top: 10px;
+      padding-left: 20px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.93rem;
+      font-weight: 500;
+    }
+
+    .sub-list-indoor li {
+      background-color: #ffffff;
+      color: var(--text-primary);
+      padding: 9px 16px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      border-left: 3.5px solid var(--accent);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .sub-list-outdoor li {
+      background-color: #ffffff;
+      color: var(--text-primary);
+      padding: 9px 16px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      border-left: 3.5px solid var(--gold-accent);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .sub-list-indoor li:hover,
+    .sub-list-outdoor li:hover {
+      transform: translateX(4px);
+      box-shadow: 0 6px 16px rgba(35, 25, 28, 0.05);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 24px 14px 48px;
+      }
+
+      .card {
+        padding: 24px 20px;
+        border-radius: 18px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .form-actions {
+        flex-direction: column-reverse;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header class="top-bar">
+      <span class="top-eyebrow">Modul 11</span>
+      <div class="top-divider"></div>
+    </header>
+
+    <!-- 1. Heading & Biodata -->
+    <section class="card heading-box">
+      <h1>Heading 1 &mdash; Pemandangan Hongkong di Malam Hari dengan Nuansa Cahaya</h1>
+      <h2>Heading 2 &mdash; Official Music Video Hong Kong The Weeknd ft. Faye Wong</h2>
+      <h3>Heading 3 &mdash; Lagu The Weeknd Hong Kong ft. Faye Wong</h3>
+      <h4>Heading 4 &mdash; Formulir Pendaftaran Praktikan</h4>
+      <h5>Heading 5 &mdash; List of Property</h5>
+      <h6>Heading 6 &mdash; Modul 11 Editorial Edition</h6>
+
+      <div class="profile-table-wrap">
+        <table class="profile-table">
+          <thead>
+            <tr>
+              <th>Nama Lengkap</th>
+              <th>Kota Kelahiran</th>
+              <th>Age</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nanda Mayla Adiasti</td>
+              <td>Jakarta Barat, Cengkareng</td>
+              <td>19</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. Image -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="section-title">Pemandangan Hongkong di Malam Hari dengan Nuansa Cahaya</h2>
+        <span class="section-tag">02 &mdash; Gallery</span>
+      </div>
+      <div class="image-frame">
+        <img
+          class="media-img"
+          src="https://images.pexels.com/photos/26173283/pexels-photo-26173283.jpeg"
+          alt="Pemandangan Hongkong di Malam Hari dengan Nuansa Cahaya">
+      </div>
+      <p class="caption">
+        Nuansa malam kota Hong Kong yang penuh cahaya:
+        <a href="https://www.pexels.com/photo/view-of-an-illuminated-street-in-a-city-at-night-26173283/" target="_blank" rel="noopener noreferrer">
+          Lihat di Pexels
+        </a>.
+      </p>
+    </section>
+
+    <!-- 3. YouTube -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="section-title">Official Music Video Hong Kong The Weeknd ft. Faye Wong</h2>
+        <span class="section-tag">03 &mdash; Cinema</span>
+      </div>
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/hX9S94XsySk"
+          title="The Weeknd - Hong Kong (feat. 王菲季候風) (Official Music Video)"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p class="caption">
+        Tonton langsung di YouTube:
+        <a href="http://www.youtube.com/watch?v=hX9S94XsySk" target="_blank" rel="noopener noreferrer">
+          The Weeknd - Hong Kong (feat. 王菲季候風) (Official Music Video)
+        </a>.
+      </p>
+    </section>
+
+    <!-- 4. Audio -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="section-title">Lagu The Weeknd Hong Kong ft. Faye Wong</h2>
+        <span class="section-tag">04 &mdash; Soundscape</span>
+      </div>
+      <p class="caption" style="margin-top: 0;">Putar audio menggunakan elemen <code>&lt;audio&gt;</code>:</p>
+      <div class="audio-box">
+        <audio controls>
+          <source src="The%20Weeknd%20-%20Hong%20Kong%20(feat.%20%E7%8E%8B%E8%8F%B2%E5%AD%A3%E5%80%99%E9%A2%A8)%20(Official%20Music%20Video).mp3" type="audio/mpeg">
+          Browser kamu tidak mendukung elemen audio HTML5.
+        </audio>
+      </div>
+      <p class="caption">
+        Lagu: <strong>The Weeknd &mdash; Hong Kong (feat. Faye Wong / 王菲季候風)</strong>.
+      </p>
+    </section>
+
+    <!-- 5. Formulir Pendaftaran Praktikan -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="section-title">Formulir Pendaftaran Praktikan</h2>
+        <span class="section-tag">05 &mdash; Registration</span>
+      </div>
+      <form action="#" method="POST">
+        <div class="form-grid" style="margin-bottom: 18px;">
+          <div class="form-group">
+            <label for="nama_id">Nama:</label>
+            <input type="text" placeholder="Input Nama" name="nama_input" id="nama_id" value="Praktikan" readonly>
+          </div>
+
+          <div class="form-group">
+            <label for="uname_id">Username:</label>
+            <input type="text" name="uname_input" id="uname_id" placeholder="Input Username" value="Praktikum" disabled>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-bottom: 18px;">
+          <div class="form-group">
+            <label for="password_id">Password:</label>
+            <input type="password" name="password_input" id="password_id" placeholder="Input Password">
+          </div>
+
+          <div class="form-group">
+            <label for="email_id">Email:</label>
+            <input type="email" name="email_input" id="email_id" placeholder="Input Email">
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Jenis Kelamin</legend>
+          <div class="choice-list">
+            <label class="choice-item" for="pria">
+              <input type="radio" name="jk_input" id="pria" value="Pria">
+              <span>Pria</span>
+            </label>
+            <label class="choice-item" for="wanita">
+              <input type="radio" name="jk_input" id="wanita" value="Wanita">
+              <span>Wanita</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Hobi</legend>
+          <div class="choice-list">
+            <label class="choice-item" for="renang">
+              <input type="checkbox" name="hobi_input" id="renang" value="Renang">
+              <span>Renang</span>
+            </label>
+            <label class="choice-item" for="bersepeda">
+              <input type="checkbox" name="hobi_input" id="bersepeda" value="Bersepeda">
+              <span>Bersepeda</span>
+            </label>
+            <label class="choice-item" for="memancing">
+              <input type="checkbox" name="hobi_input" id="memancing" value="Memancing">
+              <span>Memancing</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="jp_id">Jenjang Pendidikan:</label>
+          <select name="jp_input" id="jp_id">
+            <option value="" selected>--Pilih--</option>
+            <option value="D3">Tamat D3</option>
+            <option value="S1">Tamat S1</option>
+            <option value="S2">Tamat S2</option>
+            <option value="S3">Tamat S3</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="kritik_saran">Kritik &amp; Saran:</label>
+          <textarea id="kritik_saran" name="kritik_saran" rows="4" placeholder="Tulis kritik atau saran di sini..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-cancel">Cancel</button>
+          <button type="submit" class="btn-submit">Submit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 6. List of Property (Di bawah sendiri) -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="section-title">List of Property</h2>
+        <span class="section-tag">06 &mdash; Directory</span>
+      </div>
+      <div class="property-wrapper">
+        <ol type="i" class="property-list">
+          <li>
+            Indoor
+            <ol type="a" class="sub-list-indoor">
+              <li>Sofa</li>
+              <li>Tanaman Hias</li>
+              <li>Lampu Baca</li>
+              <li>Rak Buku</li>
+            </ol>
+          </li>
+          <li>
+            Outdoor
+            <ol type="i" class="sub-list-outdoor">
+              <li>Payung Pantai</li>
+              <li>Ayunan</li>
+              <li>Kursi Taman</li>
+              <li>Lampu Taman</li>
+            </ol>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
