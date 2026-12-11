@@ -1,0 +1,32 @@
+<%-- 
+    Document   : jdbc
+    Created on : 8 Dec 2026, 07.04.56
+    Author     : LENOVO
+--%>
+
+<%-- Directive import agar kelas JDBC dari package 'classes' dapat dikenali di JSP --%>
+<%@page import="classes.JDBC"%>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>Uji Query JDBC</title>
+    </head>
+    <body>
+        <%
+            // Instansiasi objek db (otomatis memanggil konstruktor JDBC untuk koneksi)
+            JDBC db = new JDBC();
+            out.print(db.message + "<br />");
+
+            // Pastikan query dan disconnect hanya dijalankan jika koneksi berhasil
+            if (db.isConnected) {
+                db.runQuery("insert into barang (nama) values ('PC')");
+                out.print(db.message + "<br />");
+
+                db.disconnect();
+                out.print(db.message + "<br />");
+            }
+        %>
+    </body>
+</html>
