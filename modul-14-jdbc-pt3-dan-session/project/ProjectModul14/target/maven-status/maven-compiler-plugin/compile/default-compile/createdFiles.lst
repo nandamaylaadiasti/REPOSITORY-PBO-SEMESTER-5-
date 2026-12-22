@@ -1,0 +1,5 @@
+servlets\EksperimenServlet.class
+classes\JDBC.class
+servlets\BarangServlet.class
+servlets\AuthServlet.class
+servlets\prakservlet.class
